@@ -30,6 +30,10 @@ router.get("/new", (req, res) => {
 router.get("/:id", wrapAsync(async (req,res) => {
   let { id } = req.params;
   const listing = await Listing.findById(id).populate("reviews");
+  if(!listing) {
+    req.flash("error", "Listing you requested does not exist");
+    return res.redirect("/listings");
+  }
   res.render("listings/show", { listing });
 }));
 
@@ -39,6 +43,7 @@ router.post("/",
   wrapAsync(async (req,res,next) => {
     const newlisting = new Listing(req.body.listing);
     await newlisting.save();
+    req.flash("success", "New listing created successfully");
     res.redirect("listings/");
 })
 );
@@ -47,6 +52,10 @@ router.post("/",
 router.get("/:id/edit", wrapAsync(async (req,res) => {
   let { id } = req.params;
   const listing = await Listing.findById(id);
+  if(!listing) {
+    req.flash("error", "Listing you requested for editing does not exist");
+    return res.redirect("/listings");
+  }
   res.render("listings/edit", { listing });
 }));
 
@@ -56,6 +65,7 @@ router.put("/:id",
   wrapAsync(async (req, res) => {
   let { id } = req.params;
   await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+  req.flash("success", "Listing updated successfully");
   res.redirect(`/listings/${id}`);
 }));
 
@@ -63,6 +73,8 @@ router.put("/:id",
 router.delete("/:id", wrapAsync(async (req,res) => {
   let { id } = req.params;
   let deletedlisting = await Listing.findByIdAndDelete(id);
+  console.log(deletedlisting);
+  req.flash("success", "Listing deleted successfully");
   res.redirect("/listings");
 }));
 

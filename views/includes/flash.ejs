@@ -1,0 +1,16 @@
+<% if(success && success.length > 0) { %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert" col-6 offset-1>
+    <%= success %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>
+
+<% if(error && error.length > 0) { %>
+  <div class="alert alert-danger alert-dismissible fade show" role="alert" col-6 offset-1>
+    <%= error %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>
+
+
+<!-- For all the files and pages styling we used bootstrap classes so styling will not be shown in the folder anywhere  -->
