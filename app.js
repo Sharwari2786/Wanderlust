@@ -11,8 +11,9 @@ const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
 
-const listings = require("./routes/listing.js");
-const reviews = require("./routes/review.js");
+const listingRoutes = require("./routes/listing.js");
+const reviewsRoutes = require("./routes/review.js");
+const userRoutes = require("./routes/user.js");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
 
@@ -65,18 +66,19 @@ app.use((req,res,next) => {
   next();
 })
 
-app.get("/demoUser", async(req,res) => {
-  let fakeUser = new User({
-    email: "demo@example.com",
-    username: "delta"
-  });
+// app.get("/demoUser", async(req,res) => {
+//   let fakeUser = new User({
+//     email: "demo@example.com",
+//     username: "delta"
+//   });
   
-  let registeredUser = await User.register(fakeUser, "deltaPassword");
-  res.send(registeredUser);
-});
+//   let registeredUser = await User.register(fakeUser, "deltaPassword");
+//   res.send(registeredUser);
+// });
 
-app.use("/listings", listings);
-app.use("/listings/:id/reviews", reviews);
+app.use("/listings", listingRoutes);
+app.use("/listings/:id/reviews", reviewsRoutes);
+app.use("/", userRoutes);
 
 app.all("/{*splat}", (req, res, next) => {
   next(new ExpressError(404, "Page not found"));
