@@ -19,6 +19,7 @@
     </div>
     <br>
 
+    <% if(currUser && review.author.equals(currUser._id)) { %>
     <div class="btns">
       <a 
       href="/listings/<%= listing._id %>/edit" 
@@ -29,9 +30,12 @@
         <button class="btn btn-dark offset-5 mb-3">Delete</button>
       </form>
     </div>
+    <% } %>
 
+    
     <div class="col-8 offset-3 mb-3">
       <hr>
+      <% if (currUser) { %>
       <h4> Leave a Review </h4>
       <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation" >
         <div class="mb-3 mt-3">
@@ -45,8 +49,8 @@
         </div>
         <button class="btn btn-outline-dark">Submit</button>
       </form>
-
       <hr>
+      <% } %>
 
       <p><b>All reviews</b></p>
       <div class="row">
