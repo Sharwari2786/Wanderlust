@@ -2,6 +2,7 @@ const Listing = require("./models/listing");
 const { ListingSchema, ReviewSchema } = require("./schema.js");
 const ExpressError = require("./utils/ExpressError.js");
 
+// middleware for login
 module.exports.isLoggedIn = (req,res,next) => {
   if(!req.isAuthenticated()) {
     //redirecting url save
@@ -12,6 +13,7 @@ module.exports.isLoggedIn = (req,res,next) => {
   next();
 };
 
+//middleware for rediecting to same page started from
 module.exports.saveRedirectUrl = (req,res,next) => {
   if(req.session.redirectUrl) {
     res.locals.redirectUrl = req.session.redirectUrl;
@@ -19,6 +21,7 @@ module.exports.saveRedirectUrl = (req,res,next) => {
   next();
 };
 
+// middleware for checking the owner 
 module.exports.isOwner = async(req,res,next) => {
   let { id } = req.params;
   let listing = await Listing.findById(id);
@@ -29,6 +32,7 @@ module.exports.isOwner = async(req,res,next) => {
   next();
 };
 
+// middleware for validating listing
 module.exports.validateListing = (req, res, next) => {
   let {error} = ListingSchema.validate(req.body);
   if(error) {
@@ -39,6 +43,7 @@ module.exports.validateListing = (req, res, next) => {
   }
 };
 
+// middleware for validating reviews
 module.exports.validateReview = (req, res, next) => {
   let {error} = ReviewSchema.validate(req.body);
   if(error) {
