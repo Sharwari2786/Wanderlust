@@ -6,20 +6,38 @@ const {isLoggedIn, isOwner, validateListing} = require("../middleware.js");
 
 const listingController = require("../controllers/listings.js");
 
-//Index Route
-router.get("/", wrapAsync(listingController.index));
-
 //new Route
 router.get("/new", isLoggedIn, listingController.renderNewform);
 
-//Show Route
-router.get("/:id", wrapAsync(listingController.showlisting));
-
-//Create Route 
-router.post("/", isLoggedIn,
+router
+  .route("/")
+  //Index Route
+  .get(wrapAsync(listingController.index))
+  //Create Route 
+  .post(isLoggedIn,
   validateListing,
   wrapAsync(listingController.createlisting)
 );
+
+router
+  .route("/:id")
+  //Show Route
+  .get( wrapAsync(listingController.showlisting))
+  //Update Route
+  .put( 
+    isLoggedIn,
+    isOwner,
+    validateListing,
+    wrapAsync(listingController.updateListing))
+  //Delete Route
+  .delete(
+    isLoggedIn,
+    isOwner, 
+    wrapAsync(listingController.destroyListing));
+
+
+
+
 
 //Edit Route
 router.get("/:id/edit",
@@ -27,17 +45,5 @@ router.get("/:id/edit",
   isOwner, 
   wrapAsync(listingController.renderEditForm));
 
-//Update Route
-router.put("/:id", 
-  isLoggedIn,
-  isOwner,
-  validateListing,
-  wrapAsync(listingController.updateListing));
-
-//Delete Route
-router.delete("/:id",
-   isLoggedIn,
-   isOwner, 
-   wrapAsync(listingController.destroyListing));
 
 module.exports = router;
