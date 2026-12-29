@@ -13,6 +13,7 @@
   "dependencies": {
     "connect": "^3.7.0",
     "connect-flash": "^0.1.1",
+    "dotenv": "^18.0.10",
     "ejs": "^5.0.1",
     "ejs-mate": "^4.0.0",
     "express": "^5.2.1",
