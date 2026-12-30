@@ -30,8 +30,11 @@ module.exports.showlisting = async (req,res) => {
 };
 
 module.exports.createlisting = async (req,res,next) => {
+    let url = req.file.path;
+    let filename = req.file.filename;
     const newlisting = new Listing(req.body.listing);
     newlisting.owner = req.user._id;
+    newlisting.image = {url, filename};
     await newlisting.save();
     req.flash("success", "New listing created successfully");
     res.redirect("listings/");

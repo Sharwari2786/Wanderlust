@@ -15,11 +15,14 @@ router
   .route("/")
   //Index Route
   .get(wrapAsync(listingController.index))
-  //Create Route 
-  .post(upload.single('listing[image]'), (req,res) => {
-    res.send(req.file);
-  })
-
+  .post(
+    isLoggedIn,
+    upload.single("listing[image]"),
+    validateListing,
+    wrapAsync(listingController.createlisting)
+  );
+  
+  
 router
   .route("/:id")
   //Show Route
