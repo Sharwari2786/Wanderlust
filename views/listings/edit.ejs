@@ -3,7 +3,7 @@
   <div class="row mt-3">
     <div class="col-8 offset-2">
   <h2>Edit your listing</h2>
-  <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation">
+  <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
     <div class="mb-3">
       <label for="title" class="form-label">Title</label>
       <input 
@@ -30,15 +30,12 @@
     </div>
 
     <div class="mb-3">
-      <label for="image" class="form-label">Image Link</label>
+      <label for="image" class="form-label">Upload New Image</label>
       <input 
-        name="listing[image][URL]" 
-        value="<%= listing.image %>" 
-        type="text" 
+        name="listing[image]" 
+        type="file" 
         class="form-control"
       >
-      
-      <div class="invalid-feedback">Enter Valid Image link</div>
     </div>
     
     <div class="row">
@@ -82,7 +79,7 @@
     
     <button class="btn btn-dark edit-btn mt-3">Edit</button>
     <br> <br>
-  </form>>
+  </form>
 
     </div>
   </div>
