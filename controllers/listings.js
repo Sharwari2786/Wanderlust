@@ -48,7 +48,7 @@ module.exports.renderEditForm = async (req,res) => {
     return res.redirect("/listings");
   }
   let originalImageUrl = listing.image.url;
-  originalImageUrl = originalImageUrl.replace("/upload", "/upload/w_120");
+  originalImageUrl = originalImageUrl.replace("/upload", "/upload/w_120,h_100,c_fill");
   
   res.render("listings/edit", { listing, originalImageUrl});
 };
