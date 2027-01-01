@@ -1,6 +1,7 @@
-const { Router } = require("express");
 const Listing = require("../models/listing");
-
+const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding'); // for map actual coordinates
+const mapToken = process.env.MAP_TOKEN;// for map actual coordinates
+const geocodingClient = mbxGeocoding({ accessToken: mapToken });// for map actual coordinates
 
 module.exports.index = async (req,res) => {
   const allListings = await Listing.find({});
@@ -30,6 +31,15 @@ module.exports.showlisting = async (req,res) => {
 };
 
 module.exports.createlisting = async (req,res,next) => {
+  let response = await geocodingClient
+  .forwardGeocode({
+    query: req.body.listing.location,
+    limit: 1,
+})
+  .send();
+  console.log(response.body.features[0].geometry);
+  res.send("done");
+
     let url = req.file.path;
     let filename = req.file.filename;
     const newlisting = new Listing(req.body.listing);
