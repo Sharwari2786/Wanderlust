@@ -32,20 +32,20 @@ module.exports.showlisting = async (req,res) => {
 
 module.exports.createlisting = async (req,res,next) => {
   let response = await geocodingClient
-  .forwardGeocode({
-    query: req.body.listing.location,
-    limit: 1,
-})
-  .send();
-  console.log(response.body.features[0].geometry);
-  res.send("done");
-
+    .forwardGeocode({
+      query: req.body.listing.location,
+      limit: 1,
+    })
+    .send();
+  
     let url = req.file.path;
     let filename = req.file.filename;
     const newlisting = new Listing(req.body.listing);
     newlisting.owner = req.user._id;
     newlisting.image = {url, filename};
-    await newlisting.save();
+    newlisting.geometry = response.body.features[0].geometry;
+    let savedListing = await newlisting.save();
+    console.log(savedListing);
     req.flash("success", "New listing created successfully");
     res.redirect("listings/");
 };
