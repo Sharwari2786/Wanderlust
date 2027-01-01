@@ -1,18 +1,14 @@
-mapboxgl.accessToken = mapToken; 
-    
+mapboxgl.accessToken = mapToken;
+
 const map = new mapboxgl.Map({
-  container: 'map', // container ID
-  style: 'mapbox://styles/mapbox/standard', // default to standard-satellite style on mount
-  center: [77.2090, 28.6139], // starting position [lng, lat]
-  zoom: 13 // starting zoom
+    container: 'map',
+    style: 'mapbox://styles/mapbox/standard',
+    center: coordinates,
+    zoom: 10,
 });
 
-const layerList = document.getElementById('menu');
-const inputs = layerList.getElementsByTagName('input');
+console.log("Coordinates:", coordinates);
 
-for (const input of inputs) {
-  input.onclick = (layer) => {
-    const layerId = layer.target.id;
-    map.setStyle('mapbox://styles/mapbox/' + layerId);
-  };
-}
+const marker1 = new mapboxgl.Marker({ color: "red" })
+    .setLngLat(coordinates)
+    .addTo(map);
